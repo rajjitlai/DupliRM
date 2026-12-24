@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duplirm"
+version = "0.1.0"
+description = "CLI duplicate file finder combining filename heuristics with multi-stage content hashing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "DupliRM Contributors" }]
+keywords = ["duplicates", "cli", "deduplication", "hashing", "files"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Filesystems",
+]
+
+[project.optional-dependencies]
+media = ["Pillow>=10.0"]
+trash = ["send2trash>=1.8"]
+dev = ["pytest>=8.0", "black>=24.0", "ruff>=0.4"]
+
+[project.scripts]
+duplirm = "duplirm.gui:launch_gui"
+duplirm-cli = "duplirm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311", "py312"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
